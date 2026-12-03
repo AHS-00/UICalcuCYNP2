@@ -55,11 +55,11 @@ body {
 
 .tarjeta {
     background-color: #FFFFFF;
+    border: 1px solid #E7A84E;
     border-top: 4px solid #3E8E7E;
     border-radius: 4px;
     padding: 18px 20px;
     margin-bottom: 20px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
 .tarjeta h2 {
@@ -213,7 +213,7 @@ body {
 }
 
 .tabla tr:nth-child(even) td {
-    background-color: #FDF6E7;
+    background-color: #F6E2B3;
 }
 
 .tabla a {
