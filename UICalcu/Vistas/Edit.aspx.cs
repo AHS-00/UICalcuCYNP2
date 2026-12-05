@@ -14,11 +14,11 @@ namespace UICalcu.Vistas
     {
         private const string FormatoFecha = "dd/MM/yyyy HH:mm:ss";
 
-        private readonly IHistorialConversionesService _historialService;
+        private readonly IHistorialConversionService _historialConversionService;
 
         public Edit()
         {
-            _historialService = new HistorialConversionesService(ConexionApi.CrearCliente());
+            _historialConversionService = new HistorialConversionService(new HttpClient { BaseAddress = new Uri("https://localhost:7048/") });
         }
 
         protected async void Page_Load(object sender, EventArgs e)
@@ -42,7 +42,7 @@ namespace UICalcu.Vistas
 
             try
             {
-                var historial = await _historialService.ObtenerHistorialPorIdAsync(id);
+                var historial = await _historialConversionService.ObtenerHistorialConversionPorIdAsync(id);
                 if (historial == null)
                 {
                     MostrarError($"No existe un registro con Id {id}.");
@@ -92,7 +92,7 @@ namespace UICalcu.Vistas
                     Modificado_Por = txtModificadoPor.Text.Trim()
                 };
 
-                await _historialService.ModificarHistorialAsync(historial);
+                await _historialConversionService.ModificarHistorialConversionAsync(historial);
                 Response.Redirect("Index.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
             }
