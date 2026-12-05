@@ -30,7 +30,7 @@ body {
 
 .encabezado h1 {
     margin: 0;
-    font-size: 20px;
+    font-size: 12px;
 }
 
 .navegacion a {
@@ -64,7 +64,7 @@ body {
 
 .tarjeta h2 {
     margin: 0 0 12px 0;
-    font-size: 16px;
+    font-size: 12px;
     color: #274C56;
 }
 
@@ -186,7 +186,7 @@ body {
 }
 
 .resultado-valor {
-    font-size: 22px;
+    font-size: 12px;
     font-weight: bold;
     color: #274C56;
     word-break: break-all;
@@ -226,12 +226,3 @@ body {
     color: #D96C2C;
 }
 
-.estado-ok {
-    color: #3E8E7E;
-    font-weight: bold;
-}
-
-.estado-error {
-    color: #D96C2C;
-    font-weight: bold;
-}
