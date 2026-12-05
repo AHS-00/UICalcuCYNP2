@@ -56,26 +56,6 @@
                     <div class="resultado-valor"><asp:Label ID="lblResultado" runat="server"></asp:Label></div>
                 </asp:Panel>
             </div>
-
-            <div class="tarjeta">
-                <h2>Pruebas del examen</h2>
-                <p class="descripcion">Ejecuta las 10 conversiones solicitadas en el examen contra APICalcu y compara el resultado obtenido con el esperado.</p>
-
-                <asp:Button ID="btnProbarTodas" runat="server" Text="Probar las 10 conversiones" CssClass="boton"
-                    OnClick="btnProbarTodas_Click" CausesValidation="false" />
-
-                <asp:GridView ID="gvPruebas" runat="server" AutoGenerateColumns="false" CssClass="tabla"
-                    GridLines="None" Style="margin-top: 14px;" OnRowDataBound="gvPruebas_RowDataBound">
-                    <Columns>
-                        <asp:BoundField DataField="Numero" HeaderText="#" />
-                        <asp:BoundField DataField="Conversion" HeaderText="Conversión" />
-                        <asp:BoundField DataField="Entrada" HeaderText="Entrada" />
-                        <asp:BoundField DataField="Esperado" HeaderText="Esperado" />
-                        <asp:BoundField DataField="Obtenido" HeaderText="Obtenido" />
-                        <asp:BoundField DataField="Estado" HeaderText="Estado" />
-                    </Columns>
-                </asp:GridView>
-            </div>
         </div>
     </form>
 </body>

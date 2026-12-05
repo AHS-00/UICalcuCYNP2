@@ -52,11 +52,5 @@ namespace UICalcu.Vistas
 
         /// <summary>Control lblResultado.</summary>
         protected global::System.Web.UI.WebControls.Label lblResultado;
-
-        /// <summary>Control btnProbarTodas.</summary>
-        protected global::System.Web.UI.WebControls.Button btnProbarTodas;
-
-        /// <summary>Control gvPruebas.</summary>
-        protected global::System.Web.UI.WebControls.GridView gvPruebas;
     }
 }
