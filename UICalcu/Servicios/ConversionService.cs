@@ -12,20 +12,20 @@ namespace UICalcu.Servicios
 {
     /// <summary>
     /// Implementación del servicio que consume los 10 endpoints de conversión de APICalcu
-    /// (ruta base api/Conversiones). Cada conversión exitosa queda guardada en el historial.
+    /// (ruta base api/Conversion). Cada conversión exitosa queda guardada en el historial.
     /// </summary>
-    public class ConversionesService : IConversionesService
+    public class ConversionService : IConversionService
     {
-        private const string RutaBase = "api/Conversiones";
+        private const string RutaBase = "api/Conversion";
 
         private readonly HttpClient _httpClient;
 
-        public ConversionesService(HttpClient httpClient)
+        public ConversionService(HttpClient httpClient)
         {
             _httpClient = httpClient;
         }
 
-        /// <summary>POST api/Conversiones/{tipoConversion}: convierte el valor y devuelve el resultado.</summary>
+        /// <summary>POST api/Conversion/{tipoConversion}: convierte el valor y devuelve el resultado.</summary>
         public async Task<ResultadoConversion> ConvertirAsync(string tipoConversion, SolicitudConversion solicitud)
         {
             if (!TiposConversion.EsValido(tipoConversion))
@@ -33,13 +33,13 @@ namespace UICalcu.Servicios
                 throw new ArgumentException($"La conversión '{tipoConversion}' no existe.", nameof(tipoConversion));
             }
 
-            var json = JsonConvert.SerializeObject(solicitud);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var contenidoJson = JsonConvert.SerializeObject(solicitud);
+            var contenido = new StringContent(contenidoJson, Encoding.UTF8, "application/json");
 
-            HttpResponseMessage response;
+            HttpResponseMessage respuesta;
             try
             {
-                response = await _httpClient.PostAsync($"{RutaBase}/{tipoConversion}", content);
+                respuesta = await _httpClient.PostAsync($"{RutaBase}/{tipoConversion}", contenido);
             }
             catch (Exception ex) when (ex is HttpRequestException || ex is TaskCanceledException)
             {
@@ -47,15 +47,15 @@ namespace UICalcu.Servicios
                 throw new HttpRequestException("No se pudo conectar con APICalcu. Verifique que el API esté en ejecución.", ex);
             }
 
-            var cuerpo = await response.Content.ReadAsStringAsync();
-            if (!response.IsSuccessStatusCode)
+            var cuerpo = await respuesta.Content.ReadAsStringAsync();
+            if (!respuesta.IsSuccessStatusCode)
             {
-                var mensaje = ObtenerMensajeError(cuerpo) ?? $"APICalcu respondió con el código {(int)response.StatusCode}.";
-                Trace.TraceError("APICalcu devolvió {0} en {1}: {2}", (int)response.StatusCode, tipoConversion, cuerpo);
+                var mensaje = ObtenerMensajeError(cuerpo) ?? $"APICalcu respondió con el código {(int)respuesta.StatusCode}.";
+                Trace.TraceError("APICalcu devolvió {0} en {1}: {2}", (int)respuesta.StatusCode, tipoConversion, cuerpo);
                 throw new HttpRequestException(mensaje);
             }
 
-            response.EnsureSuccessStatusCode();
+            respuesta.EnsureSuccessStatusCode();
             return JsonConvert.DeserializeObject<ResultadoConversion>(cuerpo);
         }
 
@@ -64,14 +64,14 @@ namespace UICalcu.Servicios
         {
             try
             {
-                var json = JObject.Parse(cuerpo);
-                var mensaje = (string)json["mensaje"];
+                var objetoJson = JObject.Parse(cuerpo);
+                var mensaje = (string)objetoJson["mensaje"];
                 if (!string.IsNullOrWhiteSpace(mensaje))
                 {
                     return mensaje;
                 }
 
-                var errores = json["errors"] as JObject;
+                var errores = objetoJson["errors"] as JObject;
                 if (errores != null)
                 {
                     var detalles = new List<string>();
@@ -85,7 +85,7 @@ namespace UICalcu.Servicios
                     return string.Join(" ", detalles);
                 }
 
-                return (string)json["title"];
+                return (string)objetoJson["title"];
             }
             catch (JsonException)
             {
