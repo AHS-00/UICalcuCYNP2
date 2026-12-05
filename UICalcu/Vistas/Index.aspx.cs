@@ -13,18 +13,18 @@ namespace UICalcu.Vistas
     /// </summary>
     public partial class Index : System.Web.UI.Page
     {
-        private readonly IHistorialConversionesService _historialService;
+        private readonly IHistorialConversionService _historialConversionService;
 
         public Index()
         {
-            _historialService = new HistorialConversionesService(ConexionApi.CrearCliente());
+            _historialConversionService = new HistorialConversionService(new HttpClient { BaseAddress = new Uri("https://localhost:7048/") });
         }
 
         protected async void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                await CargarHistorialAsync(() => _historialService.ObtenerHistorialAsync());
+                await CargarHistorialAsync(() => _historialConversionService.ObtenerHistorialConversionesAsync());
             }
         }
 
@@ -37,7 +37,7 @@ namespace UICalcu.Vistas
                 return;
             }
 
-            await CargarHistorialAsync(() => _historialService.ObtenerHistorialPorTipoAsync(tipo));
+            await CargarHistorialAsync(() => _historialConversionService.ObtenerHistorialConversionPorTipoAsync(tipo));
         }
 
         protected async void btnBuscarId_Click(object sender, EventArgs e)
@@ -51,7 +51,7 @@ namespace UICalcu.Vistas
 
             await CargarHistorialAsync(async () =>
             {
-                var historial = await _historialService.ObtenerHistorialPorIdAsync(id);
+                var historial = await _historialConversionService.ObtenerHistorialConversionPorIdAsync(id);
                 if (historial == null)
                 {
                     MostrarMensaje($"No existe un registro con Id {id}.");
@@ -65,7 +65,7 @@ namespace UICalcu.Vistas
         {
             txtTipoOperacion.Text = string.Empty;
             txtId.Text = string.Empty;
-            await CargarHistorialAsync(() => _historialService.ObtenerHistorialAsync());
+            await CargarHistorialAsync(() => _historialConversionService.ObtenerHistorialConversionesAsync());
         }
 
         protected async void gvHistorial_RowCommand(object sender, GridViewCommandEventArgs e)
@@ -78,7 +78,7 @@ namespace UICalcu.Vistas
             try
             {
                 var id = Convert.ToInt32(e.CommandArgument);
-                await _historialService.EliminarHistorialAsync(id);
+                await _historialConversionService.EliminarHistorialConversionAsync(id);
                 Response.Redirect("Index.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
             }
