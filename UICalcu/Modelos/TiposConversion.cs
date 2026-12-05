@@ -4,7 +4,7 @@ namespace UICalcu.Modelos
 {
     /// <summary>
     /// Catálogo de las 10 conversiones que ofrece APICalcu.
-    /// La clave es el nombre del endpoint (api/Conversiones/{clave})
+    /// La clave es el nombre del endpoint (api/Conversion/{clave})
     /// y el valor es el nombre que se muestra al usuario y se guarda en el historial.
     /// </summary>
     public static class TiposConversion
