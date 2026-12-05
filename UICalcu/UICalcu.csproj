@@ -135,11 +135,10 @@
     <Compile Include="Modelos\SolicitudConversion.cs" />
     <Compile Include="Modelos\TiposConversion.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Servicios\ConexionApi.cs" />
-    <Compile Include="Servicios\ConversionesService.cs" />
-    <Compile Include="Servicios\HistorialConversionesService.cs" />
-    <Compile Include="Servicios\IConversionesService.cs" />
-    <Compile Include="Servicios\IHistorialConversionesService.cs" />
+    <Compile Include="Servicios\ConversionService.cs" />
+    <Compile Include="Servicios\HistorialConversionService.cs" />
+    <Compile Include="Servicios\IConversionService.cs" />
+    <Compile Include="Servicios\IHistorialConversionService.cs" />
     <Compile Include="Vistas\Conversiones.aspx.cs">
       <DependentUpon>Conversiones.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
