@@ -11,11 +11,11 @@ namespace UICalcu.Vistas
     /// </summary>
     public partial class Conversiones : System.Web.UI.Page
     {
-        private readonly IConversionesService _conversionesService;
+        private readonly IConversionService _conversionService;
 
         public Conversiones()
         {
-            _conversionesService = new ConversionesService(ConexionApi.CrearCliente());
+            _conversionService = new ConversionService(new HttpClient { BaseAddress = new Uri("https://localhost:7048/") });
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -44,7 +44,7 @@ namespace UICalcu.Vistas
 
             try
             {
-                var resultado = await _conversionesService.ConvertirAsync(ddlConversion.SelectedValue, solicitud);
+                var resultado = await _conversionService.ConvertirAsync(ddlConversion.SelectedValue, solicitud);
 
                 lblDetalle.Text = $"{resultado.Tipo_Operacion}: {Server.HtmlEncode(resultado.Valor_Entrada)} =";
                 lblResultado.Text = Server.HtmlEncode(resultado.Valor_Salida);
