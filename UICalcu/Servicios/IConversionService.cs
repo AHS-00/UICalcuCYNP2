@@ -6,7 +6,7 @@ namespace UICalcu.Servicios
     /// <summary>
     /// Contrato del servicio que consume los 10 endpoints de conversión de APICalcu.
     /// </summary>
-    public interface IConversionesService
+    public interface IConversionService
     {
         /// <summary>
         /// Ejecuta la conversión indicada.
