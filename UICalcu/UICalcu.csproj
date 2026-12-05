@@ -212,4 +212,12 @@
     <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets'))" />
   </Target>
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" />
+  <!-- Copia el compilador Roslyn a bin\roslyn si falta. Al clonar el repositorio, la primera
+       compilacion restaura los paquetes NuGet despues de cargar el proyecto y no los copia. -->
+  <Target Name="CopiarCompiladorRoslyn" AfterTargets="Build" Condition="!Exists('$(MSBuildProjectDirectory)\bin\roslyn\csc.exe')">
+    <ItemGroup>
+      <ArchivosRoslyn Include="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\tools\Roslyn-4.1.0\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ArchivosRoslyn)" DestinationFiles="@(ArchivosRoslyn->'$(MSBuildProjectDirectory)\bin\roslyn\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
 </Project>
