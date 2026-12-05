@@ -11,11 +11,11 @@ namespace UICalcu.Vistas
     /// </summary>
     public partial class Create : System.Web.UI.Page
     {
-        private readonly IHistorialConversionesService _historialService;
+        private readonly IHistorialConversionService _historialConversionService;
 
         public Create()
         {
-            _historialService = new HistorialConversionesService(ConexionApi.CrearCliente());
+            _historialConversionService = new HistorialConversionService(new HttpClient { BaseAddress = new Uri("https://localhost:7048/") });
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -47,7 +47,7 @@ namespace UICalcu.Vistas
 
             try
             {
-                await _historialService.CrearHistorialAsync(historial);
+                await _historialConversionService.CrearHistorialConversionAsync(historial);
                 Response.Redirect("Index.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
             }
